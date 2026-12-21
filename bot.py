@@ -145,7 +145,17 @@ def main():
     app.add_handler(CallbackQueryHandler(shop_callback, pattern=r"^buy_"))
     app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, act))
     log.info("TOM LIFE TG bot is starting")
-    app.run_polling(drop_pending_updates=True)
+    external_url = os.environ.get("RENDER_EXTERNAL_URL")
+    if external_url:
+        app.run_webhook(
+            listen="0.0.0.0",
+            port=int(os.environ.get("PORT", "10000")),
+            url_path=TOKEN,
+            webhook_url=f"{external_url}/{TOKEN}",
+            drop_pending_updates=True,
+        )
+    else:
+        app.run_polling(drop_pending_updates=True)
 
 if __name__ == "__main__":
     main()
