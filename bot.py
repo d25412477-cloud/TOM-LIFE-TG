@@ -12,7 +12,7 @@ TOKEN = os.environ.get("BOT_TOKEN")
 DB = os.environ.get("DB_PATH", "tom_life.db")
 PET_IMAGE = "tom_pet.png"
 
-def create_tom_image():
+def create_tom_image(mood="happy"):
     im = Image.new("RGB", (640, 640), (25, 32, 72))
     d = ImageDraw.Draw(im)
     # soft blue-purple background glow
@@ -53,6 +53,22 @@ def create_tom_image():
     # feet
     d.ellipse((155,525,300,610), fill=(210,205,210), outline=(245,240,240), width=4)
     d.ellipse((340,525,485,610), fill=(210,205,210), outline=(245,240,240), width=4)
+    # Draw a clear expression for the pet's current mood.
+    face = ImageDraw.Draw(im)
+    if mood == "sleepy":
+        for x in (205, 345):
+            face.rectangle((x+5, 205, x+85, 265), fill=(125, 125, 150))
+            face.arc((x+8, 220, x+82, 285), 190, 350, fill=(35, 30, 45), width=9)
+        face.ellipse((300, 350, 340, 390), fill=(65, 35, 45))
+    elif mood == "sad":
+        face.arc((195, 185, 290, 245), 200, 330, fill=(55, 40, 55), width=9)
+        face.arc((350, 185, 445, 245), 210, 340, fill=(55, 40, 55), width=9)
+        face.arc((270, 350, 370, 415), 195, 345, fill=(65, 35, 45), width=8)
+    elif mood == "playful":
+        face.ellipse((265, 350, 375, 420), fill=(105, 35, 55))
+        face.ellipse((292, 385, 350, 415), fill=(240, 105, 125))
+    else:
+        face.arc((270, 335, 370, 405), 5, 175, fill=(65, 35, 45), width=9)
     im.save(PET_IMAGE, "PNG")
 
 logging.basicConfig(level=logging.INFO)
@@ -135,6 +151,13 @@ def level_info(p):
 def bar(v):
     return "🟩" * (v // 10) + "⬜" * (10 - v // 10) + f" {v}%"
 
+def pet_mood(p):
+    if p["energy"] < 25:
+        return "sleepy"
+    if p["hunger"] < 25 or p["clean"] < 25:
+        return "sad"
+    return "happy"
+
 def card(p, message=""):
     lowest = min(p["hunger"], p["clean"], p["energy"])
     if p["energy"] < 25:
@@ -164,6 +187,7 @@ def card(p, message=""):
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     p = get_pet(update.effective_user.id)
+    create_tom_image(pet_mood(p))
     await update.message.reply_photo(photo=open(PET_IMAGE, "rb"), caption="Привет! Я Том — твой виртуальный питомец! 🐾\nЗаботься обо мне, играй и помоги мне вырасти!\n\n" + card(p, "Я рад знакомству!"), parse_mode="HTML", reply_markup=MENU)
 
 async def help_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE):
@@ -211,6 +235,7 @@ async def act(update: Update, context: ContextTypes.DEFAULT_TYPE):
             InlineKeyboardButton("🎩 Шапка — 25 🪙", callback_data="buy_hat"),
             InlineKeyboardButton("🕶 Очки — 40 🪙", callback_data="buy_glasses")
         ]])
+        create_tom_image(pet_mood(p))
         await update.message.reply_photo(photo=open(PET_IMAGE, "rb"), caption=card(p, "🛍 <b>Магазин аксессуаров</b>"), parse_mode="HTML", reply_markup=keyboard)
         save_pet(p)
         return
@@ -232,6 +257,7 @@ async def act(update: Update, context: ContextTypes.DEFAULT_TYPE):
     if leveled_up:
         answer += "\n\n🎉 <b>Новый уровень!</b> Том подрос!"
     save_pet(p)
+    create_tom_image("playful" if msg == "🎾 Поиграть" else pet_mood(p))
     await update.message.reply_photo(photo=open(PET_IMAGE, "rb"), caption=card(p, answer), parse_mode="HTML", reply_markup=MENU)
 
 async def shop_callback(update: Update, context: ContextTypes.DEFAULT_TYPE):
