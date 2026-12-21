@@ -1,4 +1,5 @@
 import os
+import asyncio
 import sqlite3
 import time
 import random
@@ -145,6 +146,12 @@ def main():
     app.add_handler(CallbackQueryHandler(shop_callback, pattern=r"^buy_"))
     app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, act))
     log.info("TOM LIFE TG bot is starting")
+    # Python 3.14 no longer creates a default event loop automatically.
+    # python-telegram-bot 21.x run_webhook expects one to exist.
+    try:
+        asyncio.get_event_loop()
+    except RuntimeError:
+        asyncio.set_event_loop(asyncio.new_event_loop())
     external_url = os.environ.get("RENDER_EXTERNAL_URL")
     if external_url:
         app.run_webhook(
