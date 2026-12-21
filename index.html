@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#8b78ef"><title>TOM LIFE TG</title>
+<style>
+:root{--purple:#8b78ef;--pink:#ff8fbd;--ink:#40385d;--muted:#8982a4;--card:#fff;--bg:#f5f1ff}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#e8e0ff,#fff0f6 58%,#e6f8ff);font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);min-height:100vh}
+.app{max-width:520px;margin:auto;min-height:100vh;padding:16px 15px 28px;display:flex;flex-direction:column;gap:13px}
+header{display:flex;align-items:center;justify-content:space-between}.logo{font-weight:1000;letter-spacing:1px;font-size:21px}.logo span{color:var(--purple)}.coins{background:#fff;border-radius:30px;padding:9px 14px;font-weight:900;box-shadow:0 5px 18px #6450a51c}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#ffffffc9;border-radius:16px;padding:9px 10px;box-shadow:0 5px 16px #6450a512}.stat small{display:block;color:var(--muted);font-size:11px;font-weight:700}.bar{height:7px;background:#e9e4f5;border-radius:8px;margin-top:7px;overflow:hidden}.fill{height:100%;width:70%;background:linear-gradient(90deg,#8b78ef,#ff91bf);border-radius:8px;transition:width .3s}
+.scene{position:relative;background:radial-gradient(ellipse at 50% 75%,#ffffff 0,#f7eaff 48%,#e4dcff 100%);border:3px solid #fff;border-radius:28px;min-height:335px;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 12px 28px #6450a51c}
+.scene:before{content:"";position:absolute;width:260px;height:48px;background:#c9b7e8;border-radius:50%;bottom:35px;filter:blur(2px);opacity:.45}
+.window{position:absolute;right:17px;top:17px;width:72px;height:72px;border:6px solid #fff;border-radius:18px;background:linear-gradient(#b5e7ff 55%,#b7e6bf 56%);box-shadow:0 3px 12px #6d61a322}
+.cat{position:relative;width:220px;height:260px;z-index:1;animation:bob 2.5s ease-in-out infinite;transform-origin:bottom}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.ear{position:absolute;top:14px;width:72px;height:94px;background:#858995;border:5px solid #626875;clip-path:polygon(50% 0,100% 100%,0 100%);z-index:0}.ear:after{content:"";position:absolute;inset:20px 17px 10px;background:#f4a8b9;clip-path:polygon(50% 0,100% 100%,0 100%)}.ear.left{left:17px;transform:rotate(-13deg)}.ear.right{right:17px;transform:rotate(13deg)}
+.head{position:absolute;top:52px;left:18px;width:184px;height:158px;background:linear-gradient(145deg,#aeb3bd,#737b89);border:5px solid #626875;border-radius:48% 48% 45% 45%;z-index:2;box-shadow:inset -9px -9px 0 #60697722}
+.eye{position:absolute;top:57px;width:24px;height:31px;border-radius:50%;background:#fff;border:2px solid #59616e}.eye:after{content:"";position:absolute;width:12px;height:18px;left:5px;top:6px;border-radius:50%;background:#55b978}.eye:before{content:"";position:absolute;width:5px;height:8px;left:9px;top:9px;border-radius:50%;background:#263449;z-index:2}.eye.l{left:38px}.eye.r{right:38px}
+.muzzle{position:absolute;left:50%;top:95px;transform:translateX(-50%);width:66px;height:40px;background:#d9dbe0;border-radius:50%}.nose{position:absolute;left:50%;top:101px;transform:translateX(-50%);width:15px;height:10px;background:#e88fa8;border-radius:50% 50% 65% 65%;z-index:2}.mouth{position:absolute;left:50%;top:110px;width:22px;height:13px;border-bottom:3px solid #59616e;border-radius:0 0 50% 50%;transform:translateX(-50%);z-index:3}
+.body{position:absolute;bottom:0;left:43px;width:134px;height:115px;background:linear-gradient(140deg,#aeb3bd,#747c89);border:5px solid #626875;border-radius:48% 48% 35% 35%;z-index:1}.belly{position:absolute;bottom:7px;left:25px;width:75px;height:70px;background:#d9dbe0;border-radius:50%}.paw{position:absolute;bottom:-5px;width:49px;height:30px;background:#858995;border:4px solid #626875;border-radius:50%;z-index:2}.paw.l{left:30px}.paw.r{right:30px}
+.speech{position:absolute;top:14px;left:15px;background:#fff;padding:9px 13px;border-radius:16px;font-size:13px;font-weight:800;box-shadow:0 4px 14px #51427722;z-index:4;max-width:190px;opacity:0;transform:translateY(5px);transition:.2s}.speech.show{opacity:1;transform:translateY(0)}
+.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.action{border:0;border-radius:18px;background:#fff;padding:12px 6px;color:var(--ink);font-weight:850;font-size:13px;box-shadow:0 6px 15px #6450a51a;cursor:pointer}.action:active{transform:scale(.97)}.action b{display:block;font-size:25px;margin-bottom:3px}
+.panel{background:#ffffffd9;border:1px solid #fff;border-radius:22px;padding:14px;box-shadow:0 7px 20px #6450a512}.panel h3{margin:0 0 10px;font-size:15px}.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tab{border:0;border-radius:13px;background:#f0ebff;padding:10px 5px;color:#655a8b;font-weight:800}.tab.active{background:var(--purple);color:white}.hint{font-size:12px;color:var(--muted);text-align:center;margin:0}
+.modal{position:fixed;inset:0;background:#29213d88;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}.modal.open{display:flex}.dialog{width:min(100%,390px);background:white;border-radius:24px;padding:20px;text-align:center}.dialog h2{margin:0 0 8px}.dialog p{color:var(--muted);font-size:13px}.gamearea{height:220px;background:#f2edff;border-radius:17px;position:relative;overflow:hidden;touch-action:manipulation}.star{position:absolute;font-size:28px;cursor:pointer;user-select:none}.close{border:0;background:#eee8ff;padding:11px 22px;border-radius:12px;font-weight:800;color:#5d4f8e;margin-top:12px}
+@media(max-width:370px){.scene{min-height:300px}.cat{transform:scale(.9)}.stat{padding:8px 7px}}
+</style></head>
+<body><main class="app">
+<header><div class="logo">🐾 TOM <span>LIFE TG</span></div><div class="coins">🪙 <b id="coins">120</b></div></header>
+<section class="stats">
+<div class="stat"><small>🍗 Сытость</small><div class="bar"><div class="fill" id="foodBar"></div></div></div>
+<div class="stat"><small>🛁 Чистота</small><div class="bar"><div class="fill" id="cleanBar"></div></div></div>
+<div class="stat"><small>💤 Энергия</small><div class="bar"><div class="fill" id="energyBar"></div></div></div>
+</section>
+<section class="scene"><div class="window"></div><div class="speech" id="speech">Привет! Давай играть? 😺</div>
+<div class="cat" aria-label="Серый кот с зелёными глазами"><div class="ear left"></div><div class="ear right"></div><div class="body"><div class="belly"></div></div><div class="paw l"></div><div class="paw r"></div><div class="head"><div class="eye l"></div><div class="eye r"></div><div class="muzzle"></div><div class="nose"></div><div class="mouth"></div></div></div></section>
+<section class="actions">
+<button class="action" onclick="act('feed')"><b>🍗</b>Покормить</button><button class="action" onclick="act('wash')"><b>🫧</b>Помыть</button><button class="action" onclick="act('sleep')"><b>💤</b>Уложить спать</button>
+<button class="action" onclick="act('pet')"><b>💗</b>Погладить</button><button class="action" onclick="talk()"><b>🎤</b>Поговорить</button><button class="action" onclick="openGame()"><b>🎮</b>Мини-игра</button>
+</section>
+<section class="panel"><h3>🎀 Комната и магазин</h3><div class="tabs"><button class="tab active" onclick="shop('hats',this)">Шапки</button><button class="tab" onclick="shop('toys',this)">Игрушки</button><button class="tab" onclick="shop('colors',this)">Стиль</button></div><p class="hint" id="shopText" style="margin-top:10px">🧢 Шапка-корона — 30 монет · скоро появится!</p></section>
+<p class="hint">Прогресс сохраняется на этом устройстве ✨</p>
+</main>
+<div class="modal" id="modal"><div class="dialog"><h2>⭐ Лови звёздочки!</h2><p>Нажимай на звёзды, пока не закончились 20 секунд. За каждую получишь монеты.</p><div class="gamearea" id="gamearea"></div><p id="score">Счёт: 0 · Осталось: 20 сек.</p><button class="close" onclick="closeGame()">Закрыть</button></div></div>
+<script>
+const defaults={coins:120,food:76,clean:82,energy:74};let s={...defaults,...JSON.parse(localStorage.getItem('tomLifeSave')||'{}')};let gameTimer=null,spawnTimer=null,score=0,left=20;
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem('tomLifeSave',JSON.stringify(s));render()}
+function render(){$('coins').textContent=s.coins;[['foodBar','food'],['cleanBar','clean'],['energyBar','energy']].forEach(([id,k])=>$(id).style.width=s[k]+'%')}
+function say(t){$('speech').textContent=t;$('speech').classList.add('show');clearTimeout(window.sayTimer);window.sayTimer=setTimeout(()=>$('speech').classList.remove('show'),2600)}
+function act(a){if(a==='feed'){if(s.coins<8)return say('Нужно 8 монет на вкусняшку!');s.coins-=8;s.food=Math.min(100,s.food+24);s.energy=Math.min(100,s.energy+3);say('Ням-ням! Спасибо! 😻')}
+if(a==='wash'){s.clean=Math.min(100,s.clean+30);s.energy=Math.max(0,s.energy-5);say('Какой я теперь чистенький! 🫧')}
+if(a==='sleep'){s.energy=Math.min(100,s.energy+28);s.food=Math.max(0,s.food-7);say('Мррр... сладких снов! 💤')}
+if(a==='pet'){s.coins+=2;s.energy=Math.max(0,s.energy-1);say('Мур-мур! Люблю внимание 💗')}
+save()}
+function talk(){say('Скажи что-нибудь — я попробую повторить! 🎙️');let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){say('Голосовой ввод пока не поддерживается в этом браузере.');return}let r=new SR();r.lang='ru-RU';r.onresult=e=>{let words=e.results[0][0].transcript;say(words);if('speechSynthesis'in window){let u=new SpeechSynthesisUtterance(words);u.lang='ru-RU';speechSynthesis.cancel();speechSynthesis.speak(u)}};r.onerror=()=>say('Не расслышал. Попробуй ещё раз!');r.start()}
+function shop(type,btn){document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));btn.classList.add('active');let names={hats:'🧢 Шапка-корона — 30 монет · скоро появится!',toys:'🧸 Мягкая игрушка — 25 монет · скоро появится!',colors:'✨ Новые окрасы — 50 монет · скоро появятся!'};$('shopText').textContent=names[type]}
+function openGame(){score=0;left=20;$('modal').classList.add('open');$('gamearea').innerHTML='';$('score').textContent='Счёт: 0 · Осталось: 20 сек.';spawnStar();spawnTimer=setInterval(spawnStar,650);gameTimer=setInterval(()=>{left--;$('score').textContent='Счёт: '+score+' · Осталось: '+left+' сек.';if(left<=0){clearInterval(gameTimer);clearInterval(spawnTimer);s.coins+=score*2;save();$('score').textContent='Готово! Ты поймал(а) '+score+' звёзд. +'+(score*2)+' монет 🪙';say('Ура! Ты отлично играешь! ⭐')}},1000)}
+function spawnStar(){let area=$('gamearea');if(!area||!$('modal').classList.contains('open')||left<=0)return;let el=document.createElement('button');el.className='star';el.textContent=['⭐','💫','🌟'][Math.floor(Math.random()*3)];el.style.left=Math.random()*84+'%';el.style.top=Math.random()*78+'%';el.style.background='transparent';el.style.border='0';el.onclick=()=>{score++;$('score').textContent='Счёт: '+score+' · Осталось: '+left+' сек.';el.remove()};area.appendChild(el);setTimeout(()=>el.remove(),1300)}
+function closeGame(){clearInterval(gameTimer);clearInterval(spawnTimer);$('modal').classList.remove('open')}
+render();say('Привет! Я Томик. Поиграем? 😺');
+setInterval(()=>{s.food=Math.max(0,s.food-1);s.clean=Math.max(0,s.clean-0.5);s.energy=Math.max(0,s.energy-0.4);save()},60000);
+</script></body></html>
